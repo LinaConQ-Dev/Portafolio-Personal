@@ -26,3 +26,14 @@ if (toggle && menu) {
     }
   });
 }
+
+const header = document.querySelector('.header');
+const hero = document.querySelector('.hero');
+
+if (header && hero) {
+  const observer = new IntersectionObserver(
+    ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
+    { rootMargin: '-64px 0px 0px 0px' }  
+  );
+  observer.observe(hero);
+}
